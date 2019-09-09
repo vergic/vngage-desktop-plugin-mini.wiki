@@ -35,7 +35,8 @@ msg: string
 ```
 
 ### sendNote
-> Adds note to conversation
+> Adds note to conversation.
+> 
 > The note can include markdown.
 
 ```javascript
