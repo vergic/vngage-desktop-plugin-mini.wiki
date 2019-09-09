@@ -34,6 +34,15 @@ conversationId: <conversationId>
 msg: string
 ```
 
+### sendNote
+> Adds note to conversation with markdown support.
+
+```javascript
+action: 'sendNote'
+conversationId: <conversationId>
+msg: string
+```
+
 ## Subscriptions
 The plugin will receive subscriptions that are enabled in the plugin
 configuration. vergicDesktopPlugin.init starts the subscription listener.
