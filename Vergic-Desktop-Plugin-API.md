@@ -1,4 +1,4 @@
-# Vergic Desktop Plugin API v1.0.0
+# Vergic Desktop Plugin API v1.x
 
 ### Legend
 Name           | explanaition
@@ -17,7 +17,7 @@ an agent can do. Actions are dispatched using vergicDesktopPlugin.send command.
 An action must be enabled in the plugin configuration and use the right format.
 
 
-### setChatInputText
+### setChatInputText v1.0
 > puts text in the chat text field.
 
 ```javascript
@@ -25,7 +25,8 @@ action: 'setChatInputText'
 conversationId: <conversationId>
 msg: string
 ```
-### sendChatMessage
+
+### sendChatMessage v1.0
 > Sends chat message.
 
 ```javascript
@@ -34,7 +35,30 @@ conversationId: <conversationId>
 msg: string
 ```
 
-### sendNote
+### sendActionMessage v1.0
+> Sends an action message to the conversation.
+>
+> This requires an action mapped message
+
+```javascript
+action: 'sendActionMessage'
+conversationId: <conversationId>
+actionMessageName: string
+actionData: object
+```
+
+### setSectionButtonState v1.0
+> Sets the state of the plugin section button for a conversation.
+>
+>The buttonState can be enabled, active or disabled
+
+```javascript
+action: 'setSectionButtonState'
+conversationId: <conversationId>
+buttonState: string
+```
+
+### sendNote v1.2
 > Adds note to conversation.
 > 
 > The note can include markdown.
@@ -45,19 +69,30 @@ conversationId: <conversationId>
 msg: string
 ```
 
+### setCobrowsing v1.3
+> Enters or exits co-browsing.
+> 
+> 
+
+```javascript
+action: 'setCobrowsing'
+conversationId: <conversationId>
+status: enter/exit
+```
+
 ## Subscriptions
 The plugin will receive subscriptions that are enabled in the plugin
 configuration. vergicDesktopPlugin.init starts the subscription listener.
 
 
-### agentPresence
+### agentPresence v1.0
 >The online status of the agent
 
 ```javascript
 type: 'agentPresence'
 presence: online/away
 ```
-### agentGroups
+### agentGroups v1.0
 >All groups available to the agent
 >
 >Only dispatched once
@@ -77,7 +112,7 @@ groups: {
 }
 ```
 
-### agentActiveGroups
+### agentActiveGroups v1.0
 >Groups where the agent is participating
 
 ```javascript
@@ -88,7 +123,7 @@ groups: {
 }
 ```
 
-### conversationOpened
+### conversationOpened v1.0
 >A conversattion has been opened
 >
 ```javascript
@@ -98,7 +133,7 @@ panelColor: rgbString,
 groupId: <groupId>,
 ```
 
-### conversationClosed
+### conversationClosed v1.0
 >A conversattion has been closed
 
 ```javascript
@@ -108,8 +143,7 @@ panelColor: rgbString,
 groupId: <groupId>,
 ```
 
-
-### conversationActive
+### conversationActive v1.0
 > The current active conversation.
 >
 > The conversation where the agent is currently writing or interacting
@@ -119,7 +153,25 @@ type: 'conversationActive'
 conversationId: <conversationId>
 ```
 
-### chatMessages
+### conversationStatus v1.0
+> The status of a conversation.
+>
+```javascript
+type: 'conversationStatus'
+conversationId: <conversationId>
+status: string
+```
+
+### connectionStatus v1.0
+> The connection status of a conversation.
+>
+```javascript
+type: 'conversationStatus'
+conversationId: <conversationId>
+status: string
+```
+
+### chatMessages v1.0
 >Chat messages of a conversation
 >The first time the subscription is dispatched, all the messages are sent
 >and the porperty state is set to new
@@ -148,7 +200,7 @@ messages: [
 }
 ```
 
-### caseInfo
+### caseInfo v1.0
 ```javascript
 type: 'caseCreated'
 conversationId: <conversationId>,
@@ -158,10 +210,10 @@ opportunityId: <opportunityId>
 solutionId: <solutionId>
 ```
 
-### visitorClaims
+### visitorClaims v1.0
 ```javascript
 type: 'visitorClaims'
-conversationId: <conversationId>,
+conversationId: <conversationId>
 visitId:<visitId>
 claims:[
 	{type,values}
@@ -169,4 +221,39 @@ claims:[
 ]
 ```
 
+### webRTCInfo v1.0
+>Info about webRTC
+>
+```javascript
+type: 'webRTCInfo'
+conversationId: <conversationId>
+streamingServerURL: url
+streamingServerAuthenticationHash: string
+```
 
+### sectionButtonClicked v1.0
+>The plugin section button was clicked.
+>
+```javascript
+type: 'sectionButtonClicked'
+conversationId: <conversationId>
+```
+
+### agentInfo v1.1
+>Info about the agent
+>
+>Only dispatched once
+```javascript
+type: 'agentInfo'
+displayName: string
+preferredEmail: string
+```
+
+### conversationCoBrowsing v1.3
+>This subscription is dispatched when co-browsing is entered or exited.
+>conversationId is set if co-browsing was entered.
+>conversationId is empty if co-browsing was exited.
+```javascript
+type: 'conversationCoBrowsing'
+conversationId: <conversationId>
+```
