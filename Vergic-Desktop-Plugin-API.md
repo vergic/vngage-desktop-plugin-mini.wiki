@@ -92,6 +92,7 @@ configuration. vergicDesktopPlugin.init starts the subscription listener.
 type: 'agentPresence'
 presence: online/away
 ```
+
 ### agentGroups v1.0
 >All groups available to the agent
 >
@@ -124,7 +125,7 @@ groups: {
 ```
 
 ### conversationOpened v1.0
->A conversattion has been opened
+>A conversation has been opened
 >
 ```javascript
 type: 'conversationOpened'
@@ -216,7 +217,7 @@ type: 'visitorClaims'
 conversationId: <conversationId>
 visitId:<visitId>
 claims:[
-	{type,values}
+	{type, source, values}
 	...
 ]
 ```
