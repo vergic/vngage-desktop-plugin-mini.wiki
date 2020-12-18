@@ -80,6 +80,18 @@ conversationId: <conversationId>
 status: enter/exit
 ```
 
+### notify v1.3
+> Sends a notification that will show as a marker on the pinned plugin button.
+> If showToast is set to true a toast will appear if the plugin is closed.
+> The toast will display the text sent in the action.
+> The notify action only works with a plugin that has display mode set to pinned. For other display modes it has no effect.
+
+```javascript
+action: 'notify'
+text: string
+showToast: true/false
+```
+
 ## Subscriptions
 The plugin will receive subscriptions that are enabled in the plugin
 configuration. vergicDesktopPlugin.init starts the subscription listener.
@@ -258,3 +270,15 @@ preferredEmail: string
 type: 'conversationCoBrowsing'
 conversationId: <conversationId>
 ```
+
+### pluginStatus v1.3
+>This subscription is dispatched when a pinned plugin is opened or closed.
+>This subscription only triggers if the plugin display mode is set to pinned
+
+```javascript
+type: 'pluginStatus'
+status: open/closed
+```
+
+
+
