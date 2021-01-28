@@ -113,7 +113,7 @@ presence: online/away
 ```javascript
 type: 'agentGroups'
 groups: {
-	<groupId>: <groupInfoObject>
+	<groupId>: <groupInfoObject>,
 	...
 }
 ```
@@ -131,7 +131,7 @@ groups: {
 ```javascript
 type: 'agentActiveGroups'
 groups: {
-	<groupId>:true/false
+	<groupId>: true/false,
 	...
 }
 ```
@@ -141,19 +141,21 @@ groups: {
 >
 ```javascript
 type: 'conversationOpened'
-conversationId: <conversationId>,
-panelColor: rgbString,
-groupId: <groupId>,
+conversationId: <conversationId>
+panelColor: rgbString
+groupId: <groupId>
+conversationStatus: string
+connectionStatus: string
 ```
 
 ### conversationClosed v1.0
 >A conversattion has been closed
 
 ```javascript
-type: 'conversationClosed',
-conversationId: <conversationId>,
-panelColor: rgbString,
-groupId: <groupId>,
+type: 'conversationClosed'
+conversationId: <conversationId>
+panelColor: rgbString
+groupId: <groupId>
 ```
 
 ### conversationActive v1.0
@@ -196,9 +198,9 @@ status: string
 ```javascript
 type: 'chatMessages'
 state: new/update
-conversationId: <conversationId>,
+conversationId: <conversationId>
 messages: [
-	<messagesObject>
+	<messagesObject>,
 	...
 ]
 ```
@@ -207,16 +209,16 @@ messages: [
 >
 ```javascript
 {
-	message: string,
+	message: string
 	speaker: agent/visitor/other
-	createdAt: <timeString>,
+	createdAt: <timeString>
 }
 ```
 
 ### caseInfo v1.0
 ```javascript
 type: 'caseCreated'
-conversationId: <conversationId>,
+conversationId: <conversationId>
 caseId: <caseId>
 caseTypeId: <caseTypeId>
 opportunityId: <opportunityId>
@@ -229,7 +231,7 @@ type: 'visitorClaims'
 conversationId: <conversationId>
 visitId:<visitId>
 claims:[
-	{type, source, values}
+	{type, source, values},
 	...
 ]
 ```
@@ -260,6 +262,10 @@ conversationId: <conversationId>
 type: 'agentInfo'
 displayName: string
 preferredEmail: string
+externalIds: {
+     key: value,
+     ...
+}
 ```
 
 ### conversationCoBrowsing v1.3
@@ -278,6 +284,15 @@ conversationId: <conversationId>
 ```javascript
 type: 'pluginStatus'
 status: open/closed
+```
+
+### currentConversationIds v1.3
+>This subscription is dispatched when the number visible conversations changes.
+>The ids will be empty if no conversations are visible.
+
+```javascript
+type: 'currentConversationIds'
+ids: [<conversationId>, ...]
 ```
 
 
