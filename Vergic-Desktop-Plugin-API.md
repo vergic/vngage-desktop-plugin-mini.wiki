@@ -146,6 +146,7 @@ panelColor: rgbString
 groupId: <groupId>
 conversationStatus: string
 connectionStatus: string
+visitId: <visitId>
 ```
 
 ### conversationClosed v1.0
